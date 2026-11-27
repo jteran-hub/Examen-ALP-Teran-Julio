@@ -1,0 +1,5 @@
+EST001;Juan Calderon;16;18;15
+EST002;Maria Lopez;12;14;13
+EST003;Carlos Perez;18;17;19
+EST004;Ana Torres;10;12;11
+EST005;Pedro Sanchez;15;16;14
