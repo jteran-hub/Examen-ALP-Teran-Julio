@@ -1,68 +1,42 @@
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
-import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.util.ArrayList;
 
 public class GestorArchivos {
 
-    private final String ruta = "datos/estudiantes.txt";
+    private final String archivo = "estudiantes.txt";
 
-    public void guardarEstudiantes(ArrayList<Estudiante> estudiantes) {
+    public void guardarEstudiantes(GestionAcademica gestion) {
 
-        try {
-            File carpeta = new File("datos");
+        try (BufferedWriter escritor =
+                new BufferedWriter(new FileWriter(archivo))) {
 
-            if (!carpeta.exists()) {
-                carpeta.mkdirs();
-            }
-
-            BufferedWriter escritor = new BufferedWriter(
-                    new FileWriter(ruta)
-            );
-
-            for (Estudiante estudiante : estudiantes) {
+            for (Estudiante estudiante : gestion.getEstudiantes()) {
 
                 escritor.write(
-                        estudiante.getCodigo() + ";" +
-                        estudiante.getNombre() + ";" +
-                        estudiante.getNotas()[0] + ";" +
-                        estudiante.getNotas()[1] + ";" +
-                        estudiante.getNotas()[2]
+                    estudiante.getCodigo() + ";" +
+                    estudiante.getNombre() + ";" +
+                    estudiante.getNotas()[0] + ";" +
+                    estudiante.getNotas()[1] + ";" +
+                    estudiante.getNotas()[2]
                 );
 
                 escritor.newLine();
             }
 
-            escritor.close();
-
-            System.out.println("Estudiantes guardados correctamente.");
+            System.out.println("Datos guardados correctamente.");
 
         } catch (IOException e) {
-
-            System.out.println("Error al guardar los estudiantes: "
-                    + e.getMessage());
+            System.out.println("Error al guardar: " + e.getMessage());
         }
     }
 
-    public ArrayList<Estudiante> cargarEstudiantes() {
+    public void cargarEstudiantes(GestionAcademica gestion) {
 
-        ArrayList<Estudiante> estudiantes = new ArrayList<>();
-
-        File archivo = new File(ruta);
-
-        if (!archivo.exists()) {
-            System.out.println("No existe un archivo anterior. "
-                    + "Se iniciara una lista vacia.");
-            return estudiantes;
-        }
-
-        try {
-            BufferedReader lector = new BufferedReader(
-                    new FileReader(archivo)
-            );
+        try (BufferedReader lector =
+                new BufferedReader(new FileReader(archivo))) {
 
             String linea;
 
@@ -81,25 +55,19 @@ public class GestorArchivos {
                     notas[1] = Integer.parseInt(datos[3]);
                     notas[2] = Integer.parseInt(datos[4]);
 
-                    Estudiante estudiante = new Estudiante(
-                            codigo, nombre, notas
-                    );
+                    Estudiante estudiante =
+                            new Estudiante(codigo, nombre, notas);
 
-                    estudiantes.add(estudiante);
+                    gestion.registrarEstudiante(estudiante);
                 }
             }
 
-            lector.close();
+            System.out.println("Estudiantes cargados correctamente.");
 
-            System.out.println("Estudiantes recuperados: "
-                    + estudiantes.size());
-
-        } catch (IOException | NumberFormatException e) {
-
-            System.out.println("Error al leer los estudiantes: "
-                    + e.getMessage());
+        } catch (IOException e) {
+            System.out.println("No existe el archivo anterior. Se creara al guardar.");
+        } catch (NumberFormatException e) {
+            System.out.println("Error en los datos del archivo.");
         }
-
-        return estudiantes;
     }
 }
