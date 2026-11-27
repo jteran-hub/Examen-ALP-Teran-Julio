@@ -15,23 +15,13 @@ public class Main {
 
         do {
 
-            System.out.println("\n==================================");
-            System.out.println("       SISTEMA AULALOGIC");
-            System.out.println("==================================");
+            System.out.println("\n===== SISTEMA DE GESTION ACADEMICA =====");
             System.out.println("1. Registrar estudiante");
             System.out.println("2. Buscar estudiante");
             System.out.println("3. Listar estudiantes");
             System.out.println("4. Generar reporte academico");
-            System.out.println("5. Guardar estudiantes");
-            System.out.println("6. Salir");
-            System.out.println("==================================");
+            System.out.println("5. Guardar y salir");
             System.out.print("Seleccione una opcion: ");
-
-            while (!entrada.hasNextInt()) {
-                System.out.println("Ingrese un numero valido.");
-                entrada.nextLine();
-                System.out.print("Seleccione una opcion: ");
-            }
 
             opcion = entrada.nextInt();
             entrada.nextLine();
@@ -40,29 +30,23 @@ public class Main {
 
                 case 1:
 
-                    System.out.println("\nREGISTRO DE ESTUDIANTE");
+                    System.out.println("\nREGISTRAR ESTUDIANTE");
 
-                    System.out.print("Ingrese codigo: ");
+                    System.out.print("Ingrese el codigo: ");
                     String codigo = entrada.nextLine();
 
-                    System.out.print("Ingrese nombre: ");
+                    System.out.print("Ingrese el nombre: ");
                     String nombre = entrada.nextLine();
 
                     int[] notas = new int[3];
 
-                    for (int i = 0; i < notas.length; i++) {
+                    for (int i = 0; i < 3; i++) {
 
-                        System.out.print("Ingrese nota " + (i + 1) + ": ");
-
-                        while (!entrada.hasNextInt()) {
-                            System.out.println("Ingrese una nota valida.");
-                            entrada.nextLine();
-                            System.out.print("Ingrese nota " + (i + 1) + ": ");
-                        }
-
+                        System.out.print("Ingrese la nota " + (i + 1) + ": ");
                         notas[i] = entrada.nextInt();
-                        entrada.nextLine();
                     }
+
+                    entrada.nextLine();
 
                     Estudiante estudiante =
                             new Estudiante(codigo, nombre, notas);
@@ -71,31 +55,28 @@ public class Main {
 
                         System.out.println("Estudiante registrado correctamente.");
 
-                        archivos.guardarEstudiantes(
-                                gestion.getEstudiantes()
-                        );
+                        archivos.guardarEstudiantes(gestion);
 
                     } else {
 
-                        System.out.println("El codigo ya esta registrado.");
-
+                        System.out.println("El codigo ya se encuentra registrado.");
                     }
 
                     break;
 
                 case 2:
 
-                    System.out.println("\nBUSCAR ESTUDIANTE");
+                    System.out.print("\nIngrese el codigo del estudiante: ");
+                    String buscar = entrada.nextLine();
 
-                    System.out.print("Ingrese el codigo: ");
-                    String codigoBuscar = entrada.nextLine();
-
-                    Estudiante encontrado =
-                            gestion.buscarEstudiante(codigoBuscar);
+                    Estudiante encontrado = gestion.buscarEstudiante(buscar);
 
                     if (encontrado != null) {
+
                         encontrado.mostrarInformacion();
+
                     } else {
+
                         System.out.println("Estudiante no encontrado.");
                     }
 
@@ -115,30 +96,18 @@ public class Main {
 
                 case 5:
 
-                    archivos.guardarEstudiantes(
-                            gestion.getEstudiantes()
-                    );
+                    archivos.guardarEstudiantes(gestion);
 
-                    break;
-
-                case 6:
-
-                    archivos.guardarEstudiantes(
-                            gestion.getEstudiantes()
-                    );
-
-                    System.out.println("Gracias por utilizar AulaLogic.");
+                    System.out.println("Sistema finalizado.");
 
                     break;
 
                 default:
 
-                    System.out.println("Opcion incorrecta.");
-
-                    break;
+                    System.out.println("Opcion no valida.");
             }
 
-        } while (opcion != 6);
+        } while (opcion != 5);
 
         entrada.close();
     }
